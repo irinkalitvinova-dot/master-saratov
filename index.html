@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Мастер – кузовной ремонт и покраска в Саратове</title>
+<meta name="description" content="Кузовной ремонт, стапель, покраска, ремонт бамперов и удаление вмятин без покраски в Саратове. Центр «Мастер», ул. Батавина, 9Б.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--panel:#23282D;--panel-2:#2D343A;--steel:#ECEEF0;--white:#F7F8F9;--blue:#2E8A1C;--blue-soft:#9BDB7E;--yellow:#5CC237;--ink:#22303A;--muted:#5E6B76;--line:#CDD3D8;--wrap:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--steel);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;-webkit-user-drag:none}
+body{-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:1.08}
+h2{color:var(--blue)}
+.shop h2,.cta-title{color:var(--yellow)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* машинка «Позвонить» едет вниз вместе с прокруткой */
+.road{position:fixed;right:22px;top:96px;bottom:28px;width:64px;z-index:5;pointer-events:none}
+.road::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed rgba(92,194,55,.35)}
+.car-call{position:absolute;left:0;top:0;width:64px;display:grid;justify-items:center;gap:5px;text-decoration:none;pointer-events:auto;will-change:transform}
+.car-call .car{width:52px;height:52px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 4px 14px rgba(20,24,28,.35);transition:transform .2s ease}
+.car-call .car svg{width:26px;height:34px}
+.car-call b{font:600 13px/1 "Golos Text",sans-serif;color:#fff;background:var(--panel);padding:6px 9px;border-radius:999px;white-space:nowrap}
+.car-call:hover .car{transform:scale(1.08)}
+.car-call.moving .car svg{animation:wobble .35s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+.call-pop{position:absolute;right:76px;top:0;width:250px;background:var(--white);color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 8px 28px rgba(20,24,28,.3);pointer-events:auto;display:grid;gap:10px}
+.call-pop[hidden]{display:none}
+.call-pop p{font-size:14px;color:var(--muted);line-height:1.35}
+.call-pop .pop-phone{font:600 24px/1.1 Oswald,sans-serif;color:var(--blue);text-decoration:none;white-space:nowrap}
+.call-pop .btn{padding:12px 16px;font-size:15px;justify-content:center}
+.call-pop .pop-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 "Golos Text",sans-serif;text-decoration:none;border-radius:999px;padding:17px 26px;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--blue);color:#fff}
+.btn-main:hover{background:#349E20}
+.btn-ghost{border-color:rgba(247,248,249,.45);color:var(--white)}
+.btn-ghost:hover{border-color:var(--white)}
+.btn svg{width:20px;height:20px;flex:none}
+
+.top{position:absolute;inset:0 0 auto 0;z-index:3}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;font:600 20px/1.1 Oswald,sans-serif}
+.logo img{width:38px;height:38px}
+.logo small{display:block;font:400 13px/1.2 "Golos Text",sans-serif;color:#AEB6BD}
+.top-phone{color:var(--white);font-weight:600;text-decoration:none;white-space:nowrap}
+
+/* первый экран */
+.hero{background:var(--panel);color:var(--white);min-height:min(100svh,800px);display:flex;align-items:center;padding:112px 0 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:52px;align-items:center;width:100%}
+.hero h1{font-size:clamp(34px,3.7vw,54px);margin-bottom:22px;color:var(--yellow)}
+.hero-sub{font-size:18px;color:#D4D9DD;max-width:31em;margin-bottom:34px}
+.trust{list-style:none;display:grid;gap:20px}
+.trust li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.trust .ic{width:44px;height:44px;border-radius:12px;background:rgba(92,194,55,.14);display:grid;place-items:center;color:var(--yellow)}
+.trust .ic svg{width:24px;height:24px}
+.trust b{display:block;font-weight:600;color:var(--white);line-height:1.3}
+.trust span{font-size:15px;color:#AEB6BD;line-height:1.4}
+.hero-photo .cmp{height:clamp(300px,calc(100svh - 230px),540px)}
+.hero-photo figcaption{margin-top:10px;font-size:14px;color:#AEB6BD}
+
+section{padding:72px 0}
+.sec-head{max-width:680px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:12px}
+.sec-head p{color:var(--muted)}
+
+/* до / после */
+#raboty{padding:44px 0 52px}
+.ba{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:30px;align-items:start}
+.cmp{position:relative;height:clamp(300px,calc(100svh - 295px),560px);border-radius:14px;overflow:hidden;background:var(--panel);touch-action:pan-y;user-select:none;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:var(--yellow);pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;box-shadow:0 2px 10px rgba(20,24,28,.35)}
+.cmp .tag{position:absolute;top:14px;padding:5px 12px;border-radius:999px;font:600 14px/1.2 "Golos Text",sans-serif;background:rgba(35,40,45,.82);color:var(--white)}
+.cmp .tag-do{left:14px}.cmp .tag-posle{right:14px;background:var(--blue);color:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp-hint{margin-top:12px;font-size:15px;color:var(--muted)}
+.cases{list-style:none;display:flex;flex-direction:column;gap:2px}
+.cases button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;border-radius:10px;padding:5px 10px;font:inherit;color:var(--ink);cursor:pointer}
+.cases button:hover{background:rgba(255,255,255,.55)}
+.cases button[aria-pressed="true"]{background:var(--white)}
+.cases img{width:60px;height:45px;object-fit:cover;border-radius:6px;flex:none}
+.cases b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.cases button>span{min-width:0}
+.cases span span{display:block;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* плашка */
+.cta-band{background:var(--steel);color:var(--white);padding:8px 0 60px}
+.cta-grid{max-width:920px;background:var(--panel);border-radius:24px;padding:48px 56px;display:grid;justify-items:center;text-align:center;gap:18px}
+.cta-title{font:600 clamp(28px,3vw,40px)/1.15 Oswald,sans-serif}
+.cta-grid .hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.cta-hint{font-size:15px;color:#AEB6BD;max-width:34em}
+
+/* что делаем + цены */
+.prices{background:var(--white)}
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.price-row{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.price-row span{flex:1}
+.price-row small{display:block;font-size:14px;color:var(--muted)}
+.price-row b{font:600 22px/1 Oswald,sans-serif;white-space:nowrap}
+.price-note{margin-top:22px;font-size:15px;color:var(--muted)}
+
+/* отзывы */
+.rev-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:30px}
+.rev-head h2{font-size:clamp(32px,3.6vw,48px)}
+.rating{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--muted)}
+.rating b{font:600 34px/1 Oswald,sans-serif;color:var(--ink)}
+.stars{color:var(--yellow);letter-spacing:2px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.revs blockquote{border-top:3px solid var(--blue);padding-top:18px}
+.revs p{font-size:17px;margin-bottom:12px}
+.revs cite{font-style:normal;font-size:14px;color:var(--muted)}
+.rev-link{display:inline-block;margin-top:26px;font-weight:600;color:var(--ink)}
+
+/* цех */
+.shop{background:var(--panel);color:var(--white)}
+.shop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center}
+.shop-grid h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:18px}
+.facts{list-style:none;display:grid;gap:14px;margin-bottom:28px}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:12px;color:#C9D0D5;line-height:1.45}
+.facts li::before{content:"";width:12px;height:12px;margin-top:6px;border-radius:3px;background:var(--yellow)}
+.facts b{color:var(--white);font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shots figure{position:relative}
+.shots img{aspect-ratio:1;height:auto;object-fit:cover;border-radius:8px;width:100%}
+.shots figcaption{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(35,40,45,.82);font-size:13px;color:var(--white)}
+
+/* заявка */
+.order{background:var(--white);color:var(--ink);padding:56px 0}
+.order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.order h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:16px}
+.how{list-style:none;display:grid;gap:12px;margin:6px 0 18px}
+.how li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;color:#3B4650;font-size:16px;line-height:1.4}
+.how-ic{width:40px;height:40px;border-radius:50%;background:rgba(46,138,28,.1);display:grid;place-items:center;font-size:18px}
+.call-line{color:var(--muted)}
+.phone-big{font:600 24px/1.2 Oswald,sans-serif;color:var(--blue);text-decoration:none;white-space:nowrap}
+form{background:var(--steel);border-radius:16px;padding:30px;display:grid;gap:16px}
+label{display:grid;gap:7px;font-size:15px;color:#3B4650;font-weight:500}
+input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:2px solid #D6DBDF;border-radius:10px;padding:13px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{min-height:84px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .btn{justify-content:center;width:100%}
+.form-note{font-size:14px;color:var(--muted)}
+.form-done{display:none;background:rgba(46,138,28,.08);border-left:3px solid var(--blue);padding:12px 14px;border-radius:6px;color:var(--ink);font-size:15px}
+.form-done.show{display:block}
+
+/* как проехать */
+.map-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:44px;align-items:center}
+.map-info h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:18px}
+.map-info dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-bottom:22px}
+.map-info dt{font-weight:600}
+.map-info dd{color:#3B4650}
+.map-info dd a{font-weight:600;text-decoration:none}
+.sign{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin-bottom:24px;font-size:15px;color:var(--muted)}
+.sign img{width:120px;height:75px;object-fit:cover;border-radius:8px}
+.map-side{display:grid;gap:12px}
+.map-tabs{display:flex;gap:8px}
+.map-tabs button{font:600 15px/1 "Golos Text",sans-serif;padding:11px 18px;border-radius:999px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.map-tabs button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.map-box{border-radius:16px;overflow:hidden;background:#D9DEE2;height:clamp(300px,calc(100svh - 240px),440px)}
+.map-box iframe{width:100%;height:100%;border:0;display:block}
+.map-box img{width:100%;height:100%;object-fit:contain;background:#fff}
+.map-box [hidden]{display:none}
+
+footer{background:var(--panel);color:#AEB6BD;padding:40px 0 34px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;align-items:center}
+footer a{color:var(--white);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.foot-contacts{display:flex;flex-wrap:wrap;gap:8px 28px}
+.foot-by{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;border-top:1px solid rgba(247,248,249,.12)}
+
+@media (max-width:960px){
+  .hero-grid,.ba,.shop-grid{grid-template-columns:1fr;gap:28px}
+  .cmp{height:auto;aspect-ratio:4/3}
+  .hero-photo .cmp{height:auto;aspect-ratio:4/3}
+  .cases{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px}
+  .cases li{flex:none}
+  .cases button{flex-direction:column;align-items:flex-start;gap:6px;width:136px;padding:8px}
+  .cases img{width:120px;height:90px}
+  .cases span span{display:none}
+  .price-grid{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr;gap:24px}
+  .order-grid,.map-grid{grid-template-columns:1fr;gap:28px}
+  .map-box{height:360px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  section{padding:60px 0}
+  .top .wrap{height:64px}
+  .top-phone{font-size:15px}
+  .logo small{display:none}
+  .hero{padding:96px 0 44px}
+  .cta-grid{padding:32px 20px;border-radius:18px;margin:0 -4px}
+  .cta-grid .hero-actions{width:100%}
+  .hero-actions .btn{width:100%;justify-content:center}
+  .form-row{grid-template-columns:1fr}
+  form{padding:22px}
+  .map-info dl{grid-template-columns:1fr;gap:2px}
+  .map-info dd{margin-bottom:10px}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .road{right:4px;top:80px;bottom:16px;width:70px}
+  .road::before{display:none}
+  .car-call{width:70px;gap:4px}
+  .car-call .car{width:44px;height:44px}
+  .car-call .car svg{width:22px;height:29px}
+  .car-call b{font-size:11px;padding:4px 4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.car-call.moving .car svg{animation:none}}
+/* цвета бренда для мокапа (элементов с этим классом на странице нет) */
+.v-page{--v-canvas:#ECEEF0;--v-surface:#F7F8F9;--v-ink:#22303A;--v-ink-soft:#5E6B76;--v-accent:#2E8A1C;--v-accent-ink:#FFFFFF;--v-font-display:Oswald,"Arial Narrow",sans-serif;--v-font-text:"Golos Text",system-ui,sans-serif;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Мастер – в начало"><img src="assets/logo.svg" alt=""><span>Мастер</span></a>
+    <a class="top-phone" href="tel:+79809630041">+7 980 963-00-41</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="h1">Центр кузовного ремонта и покраски</h1>
+        <p class="hero-sub">Стапель, покраска, ремонт бамперов, удаление вмятин без покраски. Берём сложные случаи – и исправляем то, что не получилось у других.</p>
+        <ul class="trust">
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg></span><span><b>4,8 на Яндекс.Картах</b>40 оценок от клиентов</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3ZM9 15l-6 6M3 3l5 5"/></svg></span><span><b>Опыт мастеров – больше 20 лет</b>Любые марки, в том числе коммерческий транспорт</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>Оценим по фото или приедем бесплатно</b>Выезд специалиста на оценку ремонта</span></li>
+        </ul>
+      </div>
+      <figure class="hero-photo">
+        <div class="cmp" id="cmp-hero" style="--pos:100%">
+          <img src="assets/granta-do.webp" alt="До: разбитая передняя часть белой Lada Granta" width="960" height="720" fetchpriority="high">
+          <img class="after" src="assets/granta-posle.webp" alt="После: Lada Granta восстановлена, бампер и фары на месте" width="960" height="720">
+          <span class="tag tag-do">До</span><span class="tag tag-posle">После</span>
+          <div class="handle"><span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span></div>
+          <input type="range" min="0" max="100" value="100" aria-label="Сравнить до и после">
+        </div>
+        <figcaption>Lada Granta после ДТП. Тяните кружок – увидите разницу.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="raboty" aria-labelledby="h-ba">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-ba">Работы до и после</h2>
+        <p>Все фото – наши работы. Двигайте ползунок, чтобы сравнить.</p>
+      </div>
+      <div class="ba">
+        <div>
+          <div class="cmp" id="cmp">
+            <img id="img-do" src="assets/cruze-do.webp" alt="До: Chevrolet Cruze после удара сзади" width="960" height="720">
+            <img id="img-posle" class="after" src="assets/cruze-posle.webp" alt="После: Chevrolet Cruze восстановлен" width="960" height="720">
+            <span class="tag tag-do">До</span><span class="tag tag-posle">После</span>
+            <div class="handle"><span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span></div>
+            <input type="range" min="0" max="100" value="50" id="cmp-range" aria-label="Сравнить до и после">
+          </div>
+          <p class="cmp-hint" id="cmp-caption">Задняя часть после удара: панель, крыло, багажник</p>
+        </div>
+        <ul class="cases" id="cases"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-label="Связаться с «Мастером»">
+    <div class="wrap cta-grid">
+      <p class="cta-title">Пришлите фото повреждения – оценим ремонт</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="tel:+79809630041"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>Позвонить</a>
+        <a class="btn btn-ghost" href="https://wa.me/79878058518" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn-ghost" href="#zayavka">Оставить заявку</a>
+      </div>
+      <p class="cta-hint">Работаем по будням с 9:00 до 18:00. Если машина не на ходу – специалист приедет на оценку бесплатно.</p>
+    </div>
+  </section>
+
+  <section class="prices" id="ceny" aria-labelledby="h-prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-prices">Что делаем и сколько стоит</h2>
+        <p>Цены – ориентир. Точную стоимость назовём после осмотра или по фото.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-row"><span>Стапельные работы<small>геометрия кузова любой сложности</small></span><b>от 8 000 ₽</b></div>
+        <div class="price-row"><span>Покраска кузова<small>есть своя покрасочная камера</small></span><b>от 5 000 ₽</b></div>
+        <div class="price-row"><span>Ремонт бампера<small>любой сложности</small></span><b>от 1 000 ₽</b></div>
+        <div class="price-row"><span>Удаление вмятин без покраски<small>и авто вакуум</small></span><b>по фото</b></div>
+        <div class="price-row"><span>Подбор запчастей<small>новых и б/у</small></span><b>поможем</b></div>
+        <div class="price-row"><span>Выезд специалиста на оценку</span><b>бесплатно</b></div>
+      </div>
+      <p class="price-note">Оплата наличными или безналом.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rev">
+    <div class="wrap">
+      <div class="rev-head">
+        <h2 id="h-rev">Что пишут клиенты</h2>
+        <div class="rating"><b>4,8</b><span class="stars" aria-hidden="true">★★★★★</span><span>40 оценок на Яндекс.Картах</span></div>
+      </div>
+      <div class="revs">
+        <blockquote><p>«Все отлично. Исправили то, что делали предыдущие спецы.»</p><cite>Александр П.</cite></blockquote>
+        <blockquote><p>«Опытные специалисты. Делают машины достаточно быстро и качественно. Помогают с подбором запчастей. Есть стапель и покрасочная камера. Мои наилучшие рекомендации.»</p><cite>Вячеслав К.</cite></blockquote>
+        <blockquote><p>«Отличный сервис, сделали всё быстро и качественно, большое спасибо.»</p><cite>Раиса Милованова</cite></blockquote>
+      </div>
+      <a class="rev-link" href="https://yandex.ru/maps/org/car_body_repair_center_master_saratov/114587470929/reviews/" target="_blank" rel="noopener">Все отзывы на Яндекс.Картах</a>
+    </div>
+  </section>
+
+  <section class="shop" aria-labelledby="h-shop">
+    <div class="wrap shop-grid">
+      <div>
+        <h2 id="h-shop">Свой стапель и покрасочная камера</h2>
+        <ul class="facts">
+          <li><span><b>Геометрия на стапеле.</b> Вытягиваем кузов после серьёзных ДТП.</span></li>
+          <li><span><b>Покраска в камере.</b> Без пыли, с подбором цвета.</span></li>
+          <li><span><b>Любые марки.</b> От бюджетных до элитных, плюс коммерческий транспорт.</span></li>
+          <li><span><b>Запчасти.</b> Поможем подобрать новые или б/у.</span></li>
+        </ul>
+        <a class="btn btn-main" href="https://t.me/centrmaster" target="_blank" rel="noopener">Смотреть работы в Телеграме</a>
+      </div>
+      <div class="shots">
+        <figure><img src="assets/ceh-2.webp" alt="Красный хэтчбек на стапеле" loading="lazy" width="600" height="600"><figcaption>Стапель</figcaption></figure>
+        <figure><img src="assets/ceh-1.webp" alt="Бамперы в покрасочной камере" loading="lazy" width="600" height="600"><figcaption>Покрасочная камера</figcaption></figure>
+        <figure><img src="assets/ceh-5.webp" alt="Передняя часть кузова, восстановленная на стапеле" loading="lazy" width="600" height="600"><figcaption>Передок на стапеле</figcaption></figure>
+        <figure><img src="assets/ceh-3.webp" alt="Заднее крыло в грунте перед покраской" loading="lazy" width="600" height="600"><figcaption>Перед покраской</figcaption></figure>
+        <figure><img src="assets/ceh-6.webp" alt="Рамка радиатора, машина закрыта плёнкой" loading="lazy" width="600" height="600"><figcaption>Подготовка</figcaption></figure>
+        <figure><img src="assets/ceh-4.webp" alt="Свежеокрашенный багажник" loading="lazy" width="600" height="600"><figcaption>После покраски</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="zayavka" aria-labelledby="h-order">
+    <div class="wrap order-grid">
+      <div class="order-lead">
+        <h2 id="h-order">Заявка на ремонт</h2>
+        <ol class="how">
+          <li><span class="how-ic">✍️</span><span>Заполните поля и нажмите кнопку</span></li>
+          <li><span class="how-ic">💬</span><span>Откроется WhatsApp «Мастера» с готовым текстом заявки</span></li>
+          <li><span class="how-ic">📎</span><span>Прикрепите 1–3 фото повреждения и отправьте</span></li>
+        </ol>
+        <p class="call-line">Удобнее голосом? <a class="phone-big" href="tel:+79809630041">+7 980 963-00-41</a></p>
+      </div>
+      <form id="form" novalidate>
+        <div class="form-row">
+          <label>Марка и модель<input name="car" autocomplete="off" placeholder="Например, Lada Granta" required></label>
+          <label>Что нужно
+            <select name="what">
+              <option>После ДТП</option><option>Вмятина без покраски</option><option>Ремонт бампера</option><option>Покраска детали</option><option>Геометрия, стапель</option><option>Другое</option>
+            </select>
+          </label>
+        </div>
+        <label>Коротко о повреждении (необязательно)<textarea name="note" placeholder="Например, удар в переднее крыло, не открывается дверь"></textarea></label>
+        <label>Ваш телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+        <button class="btn btn-main" type="submit">Отправить заявку в WhatsApp</button>
+        <p class="form-done" id="form-done" role="status"></p>
+        <p class="form-note">Заявка уходит только в «Мастер». На сайте ничего не сохраняется.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="kontakty" aria-labelledby="h-contacts">
+    <div class="wrap map-grid">
+      <div class="map-info">
+        <h2 id="h-contacts">Как нас найти</h2>
+        <dl>
+          <dt>Адрес</dt><dd>Саратов, ул. им. П.Ф. Батавина, 9Б, заезд с ул. Батавина</dd>
+          <dt>Время</dt><dd>Пн–Пт 9:00–18:00, суббота и воскресенье – выходные</dd>
+          <dt>Телефон</dt><dd><a href="tel:+79809630041">+7 980 963-00-41</a></dd>
+        </dl>
+        <div class="sign"><img src="assets/zdanie.webp" alt="Бокс с синей вывеской «Мастер»" loading="lazy" width="1024" height="640"><span>Ищите синюю вывеску «Мастер» над воротами бокса.</span></div>
+        <a class="btn btn-main" href="https://yandex.ru/maps/?rtext=~51.613781%2C46.008241&rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
+      </div>
+      <div class="map-side">
+        <div class="map-tabs" role="group" aria-label="Вид карты">
+          <button type="button" aria-pressed="true" data-view="map">Карта</button>
+          <button type="button" aria-pressed="false" data-view="shema">Схема проезда</button>
+        </div>
+        <div class="map-box">
+          <iframe id="view-map" title="«Мастер» на Яндекс.Картах" src="https://yandex.ru/map-widget/v1/?ll=46.008241%2C51.613781&z=16&pt=46.008241%2C51.613781%2Cpm2blm&oid=114587470929&ol=biz" loading="lazy" allowfullscreen></iframe>
+          <img id="view-shema" src="assets/shema.webp" alt="Схема проезда к «Мастеру» по ул. Батавина" loading="lazy" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="road">
+  <a class="car-call" id="car-call" href="tel:+79809630041" aria-label="Позвонить в «Мастер»: +7 980 963-00-41">
+    <span class="car"><svg viewBox="0 0 26 34" aria-hidden="true"><rect x="3" y="2" width="20" height="30" rx="7" fill="#fff"/><path d="M6.5 22.5h13l-1.6 4.5H8.1Z" fill="#2E8A1C"/><path d="M7 10.5h12l-1.4-4.2H8.4Z" fill="#2E8A1C"/><rect x="1" y="9" width="3" height="5" rx="1.2" fill="#fff"/><rect x="22" y="9" width="3" height="5" rx="1.2" fill="#fff"/><circle cx="8" cy="31" r="1.4" fill="#F4E27A"/><circle cx="18" cy="31" r="1.4" fill="#F4E27A"/></svg></span>
+    <b>Позвонить</b>
+  </a>
+  <div class="call-pop" id="call-pop" role="dialog" aria-label="Телефон «Мастера»" hidden>
+    <button class="pop-x" type="button" aria-label="Закрыть">×</button>
+    <p>Позвоните с телефона:</p>
+    <a class="pop-phone" href="tel:+79809630041">+7 980 963-00-41</a>
+    <p>WhatsApp – на другом номере:</p>
+    <a class="btn btn-main" href="https://wa.me/79878058518" target="_blank" rel="noopener">WhatsApp +7 987 805-85-18</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-contacts">
+      <a href="tel:+79809630041">+7 980 963-00-41</a>
+      <a href="https://wa.me/79878058518" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      <a href="https://t.me/centrmaster" target="_blank" rel="noopener">Телеграм-канал</a>
+      <span>Саратов, ул. Батавина, 9Б</span>
+    </div>
+    <div class="foot-by">
+      <a href="https://irinamaster.com/">Сайт сделан студией «Мастер»</a>
+      <a href="https://irinamaster.com/">← Вернуться на главную</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hc = document.getElementById('cmp-hero'), hr = hc.querySelector('input');
+  let touched = false;
+  const setH = v => { hr.value = v; hc.style.setProperty('--pos', v + '%'); };
+  hr.addEventListener('input', () => { touched = true; hc.style.setProperty('--pos', hr.value + '%'); });
+  if (reduce) setH(50);
+  else setTimeout(() => {
+    const t0 = performance.now();
+    (function tick(t) {
+      if (touched) return;
+      const k = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - k, 3);
+      setH(100 - 58 * e);
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  }, 700);
+
+  const cases = [
+    ['cruze', 'Chevrolet Cruze', 'Задняя часть после удара: панель, крыло, багажник'],
+    ['getz', 'Hyundai Getz', 'Передок после ДТП – капот, фары, бампер'],
+    ['cruiser', 'Toyota Land Cruiser Prado', 'Сильный удар в переднее крыло и фару'],
+    ['jaguar', 'Jaguar E-Pace', 'Глубокие царапины на заднем бампере'],
+    ['bamper', 'Задний бампер', 'Вмятина убрана без покраски'],
+    ['arka', 'Hyundai Solaris', 'Задняя арка и крыло, покраска в цвет'],
+    ['fara', 'Mercedes ML', 'Разбитый бампер у фары'],
+  ];
+  const list = document.getElementById('cases'), cmp = document.getElementById('cmp');
+  const imgDo = document.getElementById('img-do'), imgPosle = document.getElementById('img-posle');
+  const cap = document.getElementById('cmp-caption'), range = document.getElementById('cmp-range');
+  cases.forEach(([id, car, note], i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" aria-pressed="${i === 0}"><img src="assets/${id}-do.webp" alt="" loading="lazy" width="60" height="45"><span><b>${car}</b><span>${note}</span></span></button>`;
+    li.querySelector('button').addEventListener('click', e => {
+      list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      e.currentTarget.setAttribute('aria-pressed', 'true');
+      imgDo.src = `assets/${id}-do.webp`; imgDo.alt = `До: ${car}`;
+      imgPosle.src = `assets/${id}-posle.webp`; imgPosle.alt = `После: ${car}`;
+      cap.textContent = note;
+      range.value = 50; cmp.style.setProperty('--pos', '50%');
+    });
+    list.appendChild(li);
+  });
+  range.addEventListener('input', () => cmp.style.setProperty('--pos', range.value + '%'));
+
+  document.querySelectorAll('.map-tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.map-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const shema = b.dataset.view === 'shema';
+    document.getElementById('view-shema').hidden = !shema;
+    document.getElementById('view-map').hidden = shema;
+  }));
+
+  // машинка едет по дороге сверху вниз, пока листают сайт
+  const car = document.getElementById('car-call'), road = car.parentElement;
+  let stopT, ticking = false;
+  const drive = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const k = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    car.style.transform = `translateY(${Math.round(k * (road.clientHeight - car.offsetHeight))}px)`;
+  };
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(drive); }
+    car.classList.add('moving'); clearTimeout(stopT); stopT = setTimeout(() => car.classList.remove('moving'), 180);
+  }, { passive: true });
+  addEventListener('resize', drive); drive();
+  // на компьютере звонить нечем – показываем номер и WhatsApp рядом с машинкой
+  const pop = document.getElementById('call-pop');
+  const placePop = () => { pop.style.top = Math.max(0, Math.min(road.clientHeight - pop.offsetHeight, parseFloat(car.style.transform.slice(11)) || 0)) + 'px'; };
+  car.addEventListener('click', e => {
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      e.preventDefault(); pop.hidden = !pop.hidden; if (!pop.hidden) placePop();
+    }
+  });
+  pop.querySelector('.pop-x').addEventListener('click', () => { pop.hidden = true; });
+  addEventListener('scroll', () => { if (!pop.hidden) requestAnimationFrame(placePop); }, { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') pop.hidden = true; });
+
+  // защита от копирования (поля формы оставляем рабочими)
+  const inField = t => t.closest && t.closest('input,textarea,select');
+  ['contextmenu','dragstart','copy','cut','selectstart'].forEach(ev => document.addEventListener(ev, e => { if (!inField(e.target)) e.preventDefault(); }));
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && /^[cxsua]$/i.test(e.key) && !inField(e.target)) e.preventDefault(); });
+
+  const form = document.getElementById('form'), done = document.getElementById('form-done');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    if (!f.get('car').trim() || !f.get('phone').trim()) { done.textContent = 'Укажите марку машины и телефон – без них не получится ответить.'; done.classList.add('show'); return; }
+    const text = `Здравствуйте! Заявка с сайта.\nМашина: ${f.get('car')}\nЧто нужно: ${f.get('what')}\n${f.get('note') ? 'Подробнее: ' + f.get('note') + '\n' : ''}Телефон: ${f.get('phone')}\nФото прикладываю.`;
+    done.textContent = 'Открываем WhatsApp – текст заявки уже там. Приложите фото и отправьте.';
+    done.classList.add('show');
+    window.open('https://wa.me/79878058518?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
